@@ -1,3 +1,6 @@
+// Carga el .env local. En produccion las variables ya vienen del entorno.
+require('dotenv').config();
+
 var express = require('express');
 var path = require('path');
 var app = express();

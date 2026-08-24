@@ -1,1 +1,4 @@
 node_modules
+
+# Credenciales reales: solo se versiona .env.example
+.env

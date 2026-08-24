@@ -6,20 +6,24 @@ const Email = require('../schemas/emailSchema'); // Importa el modelo de schema
 router.post('/sendEMail', async function(req, res) {
   const { email, name, message } = req.body;
 
+  if (!process.env.SMTP_USER || !process.env.SMTP_PASS) {
+    console.error('Faltan SMTP_USER / SMTP_PASS en el entorno: no se puede enviar correo.');
+    return res.status(503).json({ error: 'Servicio de correo no configurado' });
+  }
+
   try {
     const config = {
       host: 'smtp.gmail.com',
       port: 587,
       auth: {
-        user: 'aduranm@ucenfotec.ac.cr',
-        pass: 'rkmffhnocnrjxgzt'
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS
       },
-      tls: { rejectUnauthorized: false }
     };
 
     const mensaje = {
-      from: 'aduranm@ucenfotec.ac.cr',
-      to: 'andres1810gogo@gmail.com',
+      from: process.env.SMTP_USER,
+      to: process.env.CONTACT_TO || process.env.SMTP_USER,
       subject: 'Mensaje de portafolio',
       html: `
         <table id="idTableNodeMailer">
