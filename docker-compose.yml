@@ -7,7 +7,7 @@ services:
     restart: no #always
     build: .
     ports:
-      - "8777:3000"
+      - "8211:3000"
     volumes:
       - .:/usr/src/app
  
