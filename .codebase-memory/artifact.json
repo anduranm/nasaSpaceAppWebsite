@@ -1,0 +1,11 @@
+{
+    "schema_version": 2,
+    "commit": "7b83ef687803865b65caabfad5d36c5f86c2865d",
+    "indexed_at": "2026-09-08T07:46:52Z",
+    "project": "nasaSpaceAppWebsite",
+    "nodes": 33,
+    "edges": 42,
+    "original_size": 1572864,
+    "compressed_size": 7466,
+    "compression_level": 9
+}
